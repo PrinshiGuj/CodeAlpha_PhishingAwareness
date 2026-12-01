@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phishing Awareness Training | CodeAlpha</title>
+<style>
+:root{--bg:#f6f8fb;--card:#fff;--text:#1b2430;--muted:#5b6777;--brand:#1d4ed8;--ok:#15803d;--bad:#b91c1c;--warn:#b45309;--line:#dde3ec}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1620;--card:#18222f;--text:#e8edf4;--muted:#9aa7b8;--brand:#60a5fa;--ok:#4ade80;--bad:#f87171;--warn:#fbbf24;--line:#2a3646}}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+header{background:var(--brand);color:#fff;padding:32px 20px;text-align:center}
+header h1{margin:0 0 6px;font-size:1.9rem}
+header p{margin:0;opacity:.9}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:12px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0}
+nav a{color:var(--brand);text-decoration:none;font-size:.9rem;padding:4px 10px;border-radius:14px;border:1px solid var(--line)}
+main{max-width:860px;margin:0 auto;padding:16px}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin:16px 0}
+h2{margin-top:0;color:var(--brand)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.box{border:1px solid var(--line);border-radius:8px;padding:12px}
+.box b{display:block;margin-bottom:4px}
+.tag{font-size:.75rem;padding:2px 8px;border-radius:10px;background:var(--brand);color:#fff}
+.mail{border:1px solid var(--line);border-radius:8px;padding:14px;font-family:Consolas,monospace;font-size:.9rem;background:var(--bg)}
+.mail span.f{cursor:pointer;border-bottom:2px dotted var(--muted)}
+.mail span.f.found{background:rgba(185,28,28,.18);border-bottom:2px solid var(--bad)}
+.good{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+button{background:var(--brand);color:#fff;border:0;border-radius:6px;padding:9px 16px;font-size:.95rem;cursor:pointer}
+.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--text);border:1px solid var(--line);margin:6px 0}
+.opt.right{border-color:var(--ok);background:rgba(21,128,61,.15)}
+.opt.wrong{border-color:var(--bad);background:rgba(185,28,28,.15)}
+.fb{margin:8px 0;font-size:.92rem;color:var(--muted)}
+ul{padding-left:20px}
+footer{text-align:center;color:var(--muted);padding:20px;font-size:.85rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎣 Phishing Awareness Training</h1>
+  <p>Learn to spot, avoid and report phishing attacks | CodeAlpha Cyber Security Internship</p>
+</header>
+<nav>
+  <a href="#what">What is Phishing</a><a href="#types">Types</a><a href="#spot">Spot the Phish</a>
+  <a href="#social">Social Engineering</a><a href="#cases">Real Cases</a><a href="#tips">Best Practices</a><a href="#quiz">Quiz</a>
+</nav>
+<main>
+
+<section id="what">
+  <h2>1. What is Phishing?</h2>
+  <p>Phishing is a cyber attack where an attacker pretends to be a trusted person or company (bank, boss, delivery service) to trick you into <b>sharing passwords, card details, OTPs</b> or <b>installing malware</b>. Over 90% of breaches begin with a human mistake, and phishing is the most common way in.</p>
+</section>
+
+<section id="types">
+  <h2>2. Types of Phishing</h2>
+  <div class="grid">
+    <div class="box"><b>📧 Email Phishing</b>Mass emails pretending to be banks, PayPal, Amazon.</div>
+    <div class="box"><b>🎯 Spear Phishing</b>Targeted at one person using their name, job and details.</div>
+    <div class="box"><b>🐋 Whaling</b>Targets CEOs and senior managers.</div>
+    <div class="box"><b>📱 Smishing</b>Fake SMS: "Your parcel is held, pay ₹10 here".</div>
+    <div class="box"><b>📞 Vishing</b>Voice calls from fake "bank officers" asking for OTP.</div>
+    <div class="box"><b>🌐 Fake Websites</b>Look-alike login pages that steal credentials.</div>
+  </div>
+</section>
+
+<section id="spot">
+  <h2>3. Spot the Phish (Interactive)</h2>
+  <p>This email is fake. <b>Click the suspicious parts</b> to find all 5 red flags. Found: <b id="found">0</b>/5</p>
+  <div class="mail">
+    From: PayPal Support &lt;<span class="f" data-why="Fake sender domain: 'paypa1' uses the number 1 instead of the letter l.">support@paypa1-security.com</span>&gt;<br>
+    Subject: <span class="f" data-why="Urgency and threats are a classic pressure tactic.">URGENT: Account will be suspended in 24 hours!</span><br><br>
+    <span class="f" data-why="Generic greeting. Real companies use your name.">Dear Customer,</span><br><br>
+    We detected unusual activity. Verify your account now:<br>
+    <span class="f" data-why="The real domain is 'xyz', not paypal.com. Hover over links before clicking.">http://paypal.secure-login.xyz/verify</span><br><br>
+    Attached: <span class="f" data-why="Unexpected .zip attachments often contain malware.">Invoice_4821.zip</span>
+  </div>
+  <p class="fb" id="whyBox">Click a highlighted-underlined item to see why it is suspicious.</p>
+</section>
+
+<section id="social">
+  <h2>4. Social Engineering Tactics</h2>
+  <ul>
+    <li><b>Urgency:</b> "Act within 24 hours or lose your account."</li>
+    <li><b>Authority:</b> Pretending to be your boss, bank, police or IT team.</li>
+    <li><b>Fear:</b> "Your account was hacked", "Legal action will be taken".</li>
+    <li><b>Greed / Curiosity:</b> "You won a prize", "See who viewed your profile".</li>
+    <li><b>Trust / Helpfulness:</b> "Hi, I'm from IT, please share your password to fix the issue."</li>
+  </ul>
+  <p>Rule: <b>when a message makes you rush or panic, stop and verify.</b></p>
+</section>
+
+<section id="cases">
+  <h2>5. Real-World Examples</h2>
+  <div class="grid">
+    <div class="box"><b>Google &amp; Facebook invoice scam</b>A fraudster sent fake invoices from a fake vendor and collected over $100 million from both companies (2013-2015).</div>
+    <div class="box"><b>2016 DNC / Podesta email hack</b>A fake "Google security alert" email led to stolen credentials and leaked emails.</div>
+    <div class="box"><b>2020 Twitter hack</b>Attackers phoned employees pretending to be IT support (vishing) and took over high-profile accounts.</div>
+  </div>
+</section>
+
+<section id="tips">
+  <h2>6. Best Practices</h2>
+  <ul>
+    <li class="good">✔ Check the sender address and hover over links before clicking.</li>
+    <li class="good">✔ Type the website address yourself or use your saved bookmark.</li>
+    <li class="good">✔ Enable <b>Multi-Factor Authentication (MFA)</b> everywhere.</li>
+    <li class="good">✔ Use a password manager and unique passwords.</li>
+    <li class="good">✔ Verify unusual requests through another channel (call the person).</li>
+    <li class="good">✔ Report suspicious emails to your IT/security team and delete them.</li>
+    <li class="bad">✘ Never share OTP, PIN, CVV or passwords with anyone.</li>
+    <li class="bad">✘ Never open unexpected attachments or install apps from links.</li>
+    <li class="warn">⚠ If you clicked: change the password, enable MFA, scan the device, report it. In India, report cyber fraud at <b>1930</b> or cybercrime.gov.in.</li>
+  </ul>
+</section>
+
+<section id="quiz">
+  <h2>7. Test Your Knowledge</h2>
+  <div id="qbox"></div>
+</section>
+</main>
+<footer>Created for Prins Gajera CodeAlpha Cyber Security Internship, Task 2 | Educational use only</footer>
+
+<script>
+// Spot the phish
+let found = 0;
+document.querySelectorAll(".f").forEach(el => {
+  el.addEventListener("click", () => {
+    document.getElementById("whyBox").textContent = "🚩 " + el.dataset.why;
+    if (!el.classList.contains("found")) {
+      el.classList.add("found");
+      found++;
+      document.getElementById("found").textContent = found;
+      if (found === 5) document.getElementById("whyBox").textContent += "  🎉 Great! You found all 5 red flags.";
+    }
+  });
+});
+
+// Quiz
+const Q = [
+ {q:"Which URL is most likely a phishing link?",o:["https://www.paypal.com/signin","https://paypal.com.account-verify.net","https://accounts.google.com","https://github.com/login"],a:1,e:"The real domain is the part before the first single slash: here it is 'account-verify.net', not paypal.com."},
+ {q:"Your 'boss' emails urgently asking you to buy gift cards. What do you do first?",o:["Buy them quickly","Reply with the card numbers","Verify by calling your boss on a known number","Forward to colleagues"],a:2,e:"Always verify unusual requests through a second, trusted channel."},
+ {q:"What is spear phishing?",o:["Phishing sent to millions randomly","A phishing attack targeted at a specific person","A virus on USB drives","A fake antivirus"],a:1,e:"Spear phishing uses personal details to make the message believable."},
+ {q:"A phishing attack done through a phone call is called:",o:["Smishing","Vishing","Whaling","Pharming"],a:1,e:"Vishing = voice phishing. Smishing = SMS phishing."},
+ {q:"A website shows a padlock (HTTPS). Does that mean it is safe?",o:["Yes, always safe","No, it only means the connection is encrypted","Yes, if it is a .com","Only on mobile"],a:1,e:"Phishing sites can also use HTTPS. Check the domain name, not just the padlock."},
+ {q:"You receive an unexpected 'Invoice.zip' attachment. Best action?",o:["Open it to check","Download and scan later","Do not open, report and delete","Forward to friends"],a:2,e:"Unexpected attachments are a common malware delivery method."},
+ {q:"A bank 'officer' calls and asks for the OTP to 'block a fraud'. You should:",o:["Share the OTP","Share only the last 3 digits","Hang up and call the bank's official number","Ask them to call again"],a:2,e:"Banks never ask for your OTP. Hang up and call the official number."},
+ {q:"Which protection helps even if your password is stolen?",o:["A longer username","Multi-Factor Authentication (MFA)","Clearing browser history","Using incognito mode"],a:1,e:"MFA requires a second proof, so a stolen password alone is not enough."}
+];
+let cur = 0, score = 0;
+const box = document.getElementById("qbox");
+
+function show() {
+  box.textContent = "";
+  if (cur >= Q.length) {
+    const msg = score >= 7 ? "🏆 Excellent! You are phishing-aware." : score >= 5 ? "👍 Good, review the tips once more." : "📚 Please revise the sections above and try again.";
+    const h = document.createElement("h3"); h.textContent = `Score: ${score} / ${Q.length}`;
+    const p = document.createElement("p"); p.textContent = msg;
+    const b = document.createElement("button"); b.textContent = "Retry Quiz";
+    b.onclick = () => { cur = 0; score = 0; show(); };
+    box.append(h, p, b);
+    return;
+  }
+  const item = Q[cur];
+  const t = document.createElement("p");
+  t.innerHTML = `<span class="tag">Question ${cur + 1}/${Q.length}</span> <b></b>`;
+  t.querySelector("b").textContent = item.q;
+  box.appendChild(t);
+  const fb = document.createElement("div"); fb.className = "fb";
+  const btns = item.o.map((txt, i) => {
+    const b = document.createElement("button");
+    b.className = "opt"; b.textContent = txt;
+    b.onclick = () => {
+      btns.forEach((x, j) => { x.disabled = true; if (j === item.a) x.classList.add("right"); });
+      if (i === item.a) { score++; fb.textContent = "✅ Correct! " + item.e; }
+      else { b.classList.add("wrong"); fb.textContent = "❌ Not quite. " + item.e; }
+      const n = document.createElement("button");
+      n.textContent = cur === Q.length - 1 ? "See Result" : "Next";
+      n.onclick = () => { cur++; show(); };
+      box.append(n);
+    };
+    box.appendChild(b);
+    return b;
+  });
+  box.appendChild(fb);
+}
+show();
+</script>
+</body>
+</html>
