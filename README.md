@@ -16,13 +16,9 @@ Open `index.html` in any browser. No installation needed.
 
 ### Host free on GitHub Pages
 Repo **Settings → Pages → Branch: main / root → Save**.
-Your module will be live at `https://<your-username>.github.io/CodeAlpha_PhishingAwareness/`
-
-## Screenshots
-Add screenshots in the `screenshots/` folder.
 
 ## Author
-**<Your Name>** | CodeAlpha Cyber Security Intern
+**PRINS GAJERA** | CodeAlpha Cyber Security Intern
 
 *Educational use only.*
 #   C o d e A l p h a _ P h i s h i n g A w a r e n e s s 
